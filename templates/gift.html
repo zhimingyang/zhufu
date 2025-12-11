@@ -1,0 +1,93 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width,scale=1.0">
+    <title>祝福动画网站</title>
+    <style>
+        *{margin:0;padding:5px;box-sizing:border-box;}
+        body{
+            overflow: auto;
+            font-family: 微软雅黑;
+            background-color: aliceblue;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .wishes-item{
+            opacity:0.8;
+            position:fixed;
+            white-space: nowrap;
+            line-height:1;
+            font-size: 24px;
+            box-shadow:2px 2px 5px #333;
+            border-radius:8px;
+            font-family: 幼圆;
+            width: auto;
+            height: auto;
+            background-color: aliceblue;
+            display:flex;
+            align-items:center;
+            justify-content: center;
+            transition:all 0.5s ease-in-out;
+        }
+        @keyframes pop {
+        0%{transform:scale(1);}
+        50%{transform:scale(1.1);}
+        100%{transform:scale(1);}
+        }
+        .btn{
+            font-size: 52px;
+            color: white;
+            cursor:pointer;
+            background-color: #ff6b6b;
+            transition:all 0.3s ease;
+            border:none;
+            box-shadow:2px 2px 5px #333;
+            border-radius:8px;
+        }
+        .btn:hover{background-color: #ff4757;}
+        .btn:active{animation:pop 0.3s ease-in-out;}
+    </style>
+</head>
+<body>
+    <button class="btn">打开礼物</button>
+    <div class="wishes wishes-item"></div>
+    <script>
+        const b=document.querySelector(".btn");
+        const w=document.querySelector(".wishes");
+        let currentIndex=0;
+        const wishes={{wishes|tojson}};
+        let timer=null;
+        b.addEventListener("click",function()
+        {b.style.display="none";
+            const xw=document.createElement("div")
+            xw.textContent="希望我的爸爸是..."
+            document.body.appendChild(xw)
+            timer=setInterval(()=>{
+                if(currentIndex<wishes.length){
+            const nw=document.createElement("div")
+            const x=Math.random()*100
+            const y=Math.random()*100
+            const color=`hsl(${Math.random()*360},70%,50%)`
+            const size=Math.floor(Math.random()*13)+16
+            nw.style.position="fixed"
+            nw.style.left=`${x}%`;
+            nw.style.top=`${y}%`;
+            nw.style.color=color;
+            nw.style.fontSize=`${size}px`
+            nw.textContent=wishes[currentIndex]
+            nw.classList.add("wishes-item")
+            document.body.appendChild(nw)
+            currentIndex++
+                }else
+            clearInterval(timer)},500)})
+    </script>
+</body>
+</html>
+
+
+
+
+
+
